@@ -14,24 +14,40 @@ const lang = Astro.params.lang!;
     <header class="experience-intro">
       <div>
         <p class="eyebrow">My work</p>
-        <h1>Fixing problems in production</h1>
+        <h1>Coordinating production support</h1>
         <p class="role-meta">Enterprise Solutions Engineer · NTT DATA<br />October 2024 – Present · Working fully remotely</p>
-        <p class="intro-copy">I work on enterprise platforms using Java and PostgreSQL. Here are a few cases from production, with the changes I worked on and how they turned out.</p>
+        <p class="intro-copy">I started coordinating our first-line support team in April 2026. Today I plan the work of four developers, setting individual goals and adjusting priorities as new incidents come in.</p>
+        <p class="intro-copy">When someone gets stuck, I’m the person they come to. We work through the investigation together, and I stay in touch with the client to explain what we’ve found and discuss the options.</p>
       </div>
       <WritingLink lang={lang} />
     </header>
+
+    <section class="supporting-cases" aria-label="How I work">
+      <div>
+        <p class="eyebrow">AI in my day-to-day work</p>
+        <h2>Investigating incidents with Kiro</h2>
+        <p>I use Kiro to narrow down which Java services, API calls or SQL queries might explain a problem. I then check its suggestions against the code, production logs and data in PostgreSQL.</p>
+        <p>I also use it to plan each developer’s work and help them decide what to investigate next.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Automation</p>
+        <h2 id="batch-checks">Checking the daily batch runs</h2>
+        <p>I automated the checks on our daily batch jobs. The results are now sent out automatically in a single report.</p>
+        <a class="text-link" href={`/${lang}/articles/it-works-today-six-months-from-now`}>Why I look beyond a successful run <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
     <section id="batch-recovery" class="batch-case" aria-labelledby="batch-title">
       <div class="batch-story">
         <p class="eyebrow">Java · Batch processing</p>
         <h2 id="batch-title">Recovering contracts after a batch failure</h2>
         <p>A defect left more than 3,000 contracts incorrectly suspended. Their payment receipts were not being submitted for collection, putting €60,000 at risk.</p>
-        <p>I fixed the original Java batch process and added filtered execution to select and recover the affected contracts. We reused that recovery functionality in later incidents.</p>
+        <p>I discussed recovery options with the client and refined the approach with them. I fixed the Java batch process and added a filter so we could rerun it for the affected contracts. We reused that recovery functionality in later incidents.</p>
         <p>I also corrected the affected data and followed up on contracts and payments, working with managers and the joint venture.</p>
       </div>
       <aside class="batch-result" aria-label="Recovery result">
         <strong>87%</strong>
-        <p>of the €60,000 at risk recovered through the team’s work.</p>
+        <p>of the €60,000 at risk was recovered by our team.</p>
         <p class="result-detail">Every eligible contract was reinstated.</p>
       </aside>
     </section>
@@ -54,7 +70,7 @@ const lang = Astro.params.lang!;
         <p class="eyebrow">Recurring incidents</p>
         <h2 id="recurring-title">Finding what kept breaking</h2>
         <p>In March 2026, I helped identify five recurring root causes with the L2 lead. I contributed to changes in the affected flows, supervised their introduction into production and helped address problems missed in testing.</p>
-        <p class="case-outcome">Across the team’s work, the backlog fell from <strong>284 to 175</strong> between March and August 2026.</p>
+        <p class="case-outcome">Between March and August 2026, our team’s backlog fell from 284 to 175 open incidents, a <strong>38.4% reduction</strong>.</p>
       </section>
       <section aria-labelledby="launch-title">
         <p class="eyebrow">Three product launches</p>
@@ -65,8 +81,7 @@ const lang = Astro.params.lang!;
     </div>
 
     <section class="team-context" aria-labelledby="team-title">
-      <h2 id="team-title">My role in the team</h2>
-      <p>Since April 2026, I’ve led two developers in our production maintenance team. I assess incoming issues and assign fixes, staying involved when colleagues need technical support. I also manage stakeholder expectations and follow up on response and resolution deadlines.</p>
+      <h2 id="team-title">Earlier experience</h2>
       <p class="earlier-role">Before my current role, I was a Software Engineer Intern at NTT DATA from October 2023 to June 2024, working on backend maintenance and debugging.</p>
     </section>
 
@@ -80,7 +95,7 @@ const lang = Astro.params.lang!;
 
     <div class="experience-end">
       <a class="text-link" href={`/${lang}/articles`}>Read my articles <span aria-hidden="true">→</span></a>
-      <a class="text-link" href={`/${lang}/contact`}>Get in touch about a role <span aria-hidden="true">→</span></a>
+      <a class="text-link" href={`/${lang}/contact`}>Interested in working together? <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </BaseLayout>
@@ -91,6 +106,8 @@ const lang = Astro.params.lang!;
   .eyebrow { font-size: .8rem; font-weight: 600; color: var(--accent-strong); margin-bottom: 16px; }
   h1 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); line-height: 1.1; letter-spacing: -.035em; max-width: 17ch; }
   .role-meta { font-size: .85rem; color: var(--text-muted); margin: 24px 0 18px; }
+  .intro-copy + .intro-copy { margin-top: 12px; }
+  h2[id] { scroll-margin-top: 120px; }
   .intro-copy { max-width: 54ch; margin: 0; }
   h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.25; letter-spacing: -.025em; }
   h2 a { color: var(--text); }

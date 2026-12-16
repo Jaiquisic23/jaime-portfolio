@@ -4,6 +4,10 @@ summary: "A search query change overloaded a production database. I explain the 
 homeSummary: "My search query change passed initial tests but overloaded the production database. I write about what happened and the decisions behind it."
 date: '2026-11-02'
 slug: i-broke-production-trying-to-fix-it
+relatedWork:
+  title: "Looking beyond a slow search panel"
+  href: "/en/work/search-panel/"
+  summary: "We rolled back the search change. The export optimisation stayed in production. Here’s what we tested and where the limits were."
 ---
 
 A few weeks ago, I broke a client's production database while trying to fix a search panel.

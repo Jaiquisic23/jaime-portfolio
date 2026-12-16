@@ -17,7 +17,7 @@ const [latest, ...older] = (await getCollection('articles'))
   <section class="articles-page">
     <header class="page-heading">
       <h1>Articles</h1>
-      <p>I write about problems I’ve worked through and questions I’m still thinking about.</p>
+      <p>I write about incidents I’ve investigated, the decisions we made and the questions I’m still thinking about after talking them through with clients and colleagues.</p>
     </header>
     {latest ? (
       <div class="writing-grid">
@@ -30,8 +30,8 @@ const [latest, ...older] = (await getCollection('articles'))
         </article>
         <aside class="writing-context" aria-label="About the author">
           <h2>Behind the writing</h2>
-          <p>I’m Jaime, an Enterprise Solutions Engineer at NTT DATA. I work on enterprise software using Java and PostgreSQL.</p>
-          <p>Some of the questions I explore here come from investigating problems in production.</p>
+          <p>I’m Jaime, an Enterprise Solutions Engineer at NTT DATA. I coordinate a team of four developers working on enterprise software.</p>
+          <p>Some of these articles started with a query I was trying to fix. Others came from a conversation with someone who uses the software every day.</p>
           <a class="text-link" href={`/${lang}/experience`}>Explore my work <span aria-hidden="true">→</span></a>
         </aside>
       </div>

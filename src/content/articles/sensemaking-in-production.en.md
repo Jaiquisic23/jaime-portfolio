@@ -3,6 +3,10 @@ title: "Sensemaking in Production: Understanding the Problem"
 summary: "A reflection on sensemaking in production: questioning assumptions about a workflow and separating what an incident reveals from what remains uncertain."
 date: '2026-10-15'
 slug: sensemaking-in-production
+relatedWork:
+  title: "Investigating recurring incidents"
+  href: "/en/experience/#recurring-title"
+  summary: "The L2 lead and I identified five recurring causes of incidents. I worked on changes to the affected processes and followed them into production."
 ---
 
 Much of my work investigating production incidents involves reconstructing what happened. I might start with a ticket describing symptoms reported by users, then compare that account with database records, logs and code. Alongside that technical work, conversations with people who understand the functional and business context can help complete the picture.

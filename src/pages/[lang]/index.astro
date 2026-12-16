@@ -10,69 +10,48 @@ const lang = Astro.params.lang ?? defaultLang;
 const latestArticles = (await getCollection('articles'))
   .filter((post) => post.id.endsWith(`.${lang}.md`))
   .sort((a, b) => Date.parse(b.data.date) - Date.parse(a.data.date))
-  .slice(0, 3);
-const latestArticle = latestArticles[0];
+  .slice(0, 4);
 const formatDate = (date: string) => new Intl.DateTimeFormat(lang, {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(date));
 ---
 
-<BaseLayout title="Home" lang={lang} active="home">
+<BaseLayout title="Home" lang={lang} active="home" description="Jaime Quintero Sicre, Enterprise Solutions Engineer. I write about working with clients, solving production issues and improving the software people use every day.">
   <section class="home-intro" aria-labelledby="home-title">
-    <p class="intro-identity">Enterprise Solutions Engineer at NTT DATA <span>Working fully remotely</span></p>
+    <p class="intro-identity">Enterprise Solutions Engineer <span>Working fully remotely</span></p>
     <h1 id="home-title">Making production systems work better.</h1>
-    <p class="intro-copy">I’m Jaime, I investigate and improve enterprise software using Java, SQL, logs and AI. Here I share part of my work and what I learn from it.</p>
+    <p class="intro-copy">I'm Jaime. I work closely with clients to understand their needs and develop technical solutions that address their business challenges. I currently lead a technical support team of four developers.</p>
+    <p class="intro-copy">I also have what I like to call a healthy obsession with AI.</p>
     <div class="button-row intro-actions">
-      <a href={`/${lang}/experience`} class="btn btn-primary">Explore my work</a>
-      {latestArticle && <a href={`/${lang}/articles/${latestArticle.slug}`} class="text-link">Read article <span aria-hidden="true">→</span></a>}
+      <a href={`/${lang}/articles`} class="btn btn-primary">Read my articles</a>
+      <a href={`/${lang}/experience`} class="text-link">Explore my work <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <div class="work-and-writing">
-    <section class="featured-work" aria-labelledby="featured-work-title">
-      <p class="home-label">From my work</p>
-      <h2 id="featured-work-title"><a href={`/${lang}/experience#batch-recovery`}>Recovering contracts after a batch failure</a></h2>
-      <div class="recovery-result">
-        <strong>87%</strong>
-        <p>of €60,000 in payments at risk recovered through data analysis, debug and Managers criteria.</p>
-      </div>
-      <p>I fixed a Java batch defect and added a way to recover affected cases. We later reused that functionality for other incidents.</p>
-      <a href={`/${lang}/experience#batch-recovery`} class="text-link">Read case study <span aria-hidden="true">→</span></a>
-    </section>
-
-    {latestArticles.length > 0 && (
-      <section class="writing-preview" aria-labelledby="writing-title" aria-roledescription="carousel">
-        <div class="writing-heading">
-          <h2 id="writing-title">Articles</h2>
-          <a href={`/${lang}/articles`} class="all-writing">All articles <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="writing-slides" aria-live="polite" aria-atomic="true">
-        {latestArticles.map((post, index) => (
-          <article class="writing-item" id={`writing-slide-${index}`} aria-label={`${index + 1} of ${latestArticles.length}`} aria-roledescription="slide" inert={index !== 0}>
-            <div class="writing-meta">
-              <p class="home-label">{index === 0 ? 'Latest article' : 'More writing'}</p>
-              <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
-            </div>
-            <h2><a href={`/${lang}/articles/${post.slug}`}>{post.data.title}</a></h2>
-            <p>{post.data.homeSummary ?? post.data.summary}</p>
-            <a href={`/${lang}/articles/${post.slug}`} class="text-link">Read article <span aria-hidden="true">→</span></a>
-          </article>
-        ))}
-        </div>
+  {latestArticles.length > 0 && (
+    <section class="writing-preview" aria-label="Recent articles" aria-roledescription="carousel">
+      <div class="writing-header">
+        <a href={`/${lang}/articles`} class="text-link">All articles <span aria-hidden="true">→</span></a>
         {latestArticles.length > 1 && (
           <div class="writing-controls" hidden>
-            <button type="button" data-direction="-1" aria-label="Previous article">←</button>
-            <div class="writing-dots" role="group" aria-label="Choose an article">
-              {latestArticles.map((post, index) => (
-                <button type="button" data-slide={index} aria-controls={`writing-slide-${index}`} aria-label={`Show article: ${post.data.title}`} aria-current={index === 0 ? 'true' : 'false'}><span></span></button>
-              ))}
-            </div>
-            <button type="button" data-direction="1" aria-label="Next article">→</button>
+            <button type="button" aria-label="Previous article" data-step="-1">←</button>
+            <span class="position" aria-hidden="true">1 / {latestArticles.length}</span>
+            <button type="button" aria-label="Next article" data-step="1">→</button>
           </div>
         )}
-      </section>
-    )}
-  </div>
+      </div>
+      <div class="stories" aria-live="polite" aria-atomic="true">
+        {latestArticles.map((post, index) => (
+          <article class="lead-story" inert={index !== 0}>
+            <p class="home-label">{index === 0 ? 'Latest article' : 'Earlier article'} · <time datetime={post.data.date}>{formatDate(post.data.date)}</time></p>
+            <h2><a href={`/${lang}/articles/${post.slug}`}>{post.data.title}</a></h2>
+            <p>{post.data.homeSummary ?? post.data.summary}</p>
+            <a class="text-link" href={`/${lang}/articles/${post.slug}`}>Read article <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section id="current-work" class="current-work-preview" aria-labelledby="current-work-title">
     <div class="current-work-copy">
@@ -101,97 +80,102 @@ const formatDate = (date: string) => new Intl.DateTimeFormat(lang, {
 </BaseLayout>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.writing-preview').forEach((carousel) => {
-    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('.writing-item'));
-    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-slide]'));
-    const controls = carousel.querySelector<HTMLElement>('.writing-controls');
-    if (!controls || slides.length < 2) return;
-    let current = 0;
-    const show = (index: number) => {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => { slide.inert = i !== current; });
-      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-    };
-    carousel.querySelectorAll<HTMLButtonElement>('[data-direction]').forEach((button) => {
-      button.addEventListener('click', () => show(current + Number(button.dataset.direction)));
+  document.querySelectorAll<HTMLElement>('.writing-preview').forEach(section => {
+    const controls = section.querySelector<HTMLElement>('.writing-controls');
+    const slides = [...section.querySelectorAll<HTMLElement>('.lead-story')];
+    const position = controls?.querySelector('.position');
+    if (!controls || !position) return;
+    let index = 0;
+    function move(step: number) {
+      index = (index + step + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.inert = i !== index; });
+      position.textContent = `${index + 1} / ${slides.length}`;
+    }
+    controls.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+      button.addEventListener('click', () => move(Number(button.dataset.step)));
+      button.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
     });
-    dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
     controls.hidden = false;
   });
 </script>
 
 <style>
-  .home-intro { padding: 36px 0 72px; max-width: 850px; }
+  .home-intro { padding: 24px 0 44px; }
   .intro-identity { color: var(--text-muted); font-size: .875rem; margin-bottom: 20px; }
   .intro-identity span { display: inline-block; margin-left: 16px; }
-  .home-intro h1 { max-width: 800px; font-size: clamp(2.3rem, 4.6vw, 3.5rem); font-weight: 600; line-height: 1.06; letter-spacing: -.04em; margin-bottom: 20px; }
-  .intro-copy { max-width: 670px; font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); margin: 0; }
+  .home-intro h1 { text-wrap: pretty; font-size: clamp(2.3rem, 4.6vw, 3.5rem); font-weight: 600; line-height: 1.06; letter-spacing: -.04em; margin-bottom: 20px; }
+  .intro-copy { max-width: 78ch; font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); margin: 0; }
   .intro-actions { align-items: center; gap: 12px 28px; margin-top: 24px; }
   .intro-actions .text-link { min-height: 44px; }
-  .work-and-writing { display: grid; grid-template-columns: 1.08fr 1fr; gap: 48px; align-items: start; margin-bottom: 56px; }
-  .home-label { margin: 0 0 16px; font-size: .875rem; font-weight: 500; color: var(--accent-strong); }
-  .featured-work, .current-work-preview { padding: 32px; background: var(--ink); color: #f3f8f5; border-radius: 12px; }
-  .featured-work .home-label, .current-work-preview .home-label { color: #a7cfb6; }
-  .featured-work h2, .writing-item h2, .current-work-preview h2 { font-size: clamp(1.5rem, 2.5vw, 1.85rem); line-height: 1.2; letter-spacing: -.025em; }
-  .featured-work > p:not(.home-label) { color: #c6d7cc; }
-  .recovery-result { display: flex; align-items: center; gap: 20px; border-top: 1px solid #3d5446; margin: 24px 0; padding-top: 20px; }
-  .recovery-result strong { font-family: 'Space Grotesk', system-ui; font-size: 3rem; line-height: 1; letter-spacing: -.04em; font-weight: 500; }
-  .recovery-result p { max-width: 26ch; margin: 0; font-size: .875rem; color: #c6d7cc; line-height: 1.55; }
-  .featured-work .text-link, .current-work-preview .text-link { color: #b5edca; min-height: 44px; }
-  .writing-preview { padding: 0; min-width: 0; }
-  .writing-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
-  .writing-heading h2 { font-size: .875rem; font-weight: 500; color: var(--accent-strong); margin: 0; }
-  .featured-work h2 a, .current-work-preview h2 a { color: inherit; }
-  .featured-work h2 a:hover, .current-work-preview h2 a:hover, .writing-item h2 a:hover { text-decoration: underline; text-underline-offset: .15em; }
-  .featured-work a:focus-visible, .current-work-preview a:focus-visible { outline-color: #b5edca; }
-  .writing-slides { display: grid; }
-  .writing-item { grid-area: 1 / 1; min-width: 0; }
-  .writing-item[inert] { visibility: hidden; }
-  .writing-controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
-  .writing-controls button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent-strong); font: inherit; font-size: 1.25rem; cursor: pointer; }
+  .home-label { margin: 0 0 14px; font-size: .875rem; font-weight: 600; color: var(--accent-strong); }
+  .writing-preview {
+    padding: 20px clamp(18px, 3.2vw, 40px) 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    margin-bottom: clamp(28px, 4vw, 48px);
+    box-shadow: 0 8px 24px rgb(18 93 58 / 6%);
+  }
+  .writing-header { padding-bottom: 14px; border-bottom: 1px solid rgb(18 93 58 / 18%); }
+  .writing-header .text-link { color: var(--accent-strong); }
+  .writing-controls button[data-step="1"] { background: var(--accent); color: white; border-color: var(--accent); }
+  .writing-controls button[data-step="1"]:hover { background: var(--accent-strong); }
+  .lead-story .text-link { text-decoration: underline; text-underline-offset: .25em; }
+  .writing-header, .writing-controls:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .writing-controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); color: var(--accent-strong); background: white; font: 1.3rem system-ui; cursor: pointer; }
   .writing-controls button:hover { background: var(--accent-soft); }
-  .writing-controls button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
-  .writing-dots { display: flex; }
-  .writing-dots button span { width: 8px; height: 8px; border: 1px solid var(--accent-strong); border-radius: 50%; }
-  .writing-dots button[aria-current="true"] span { background: var(--accent-strong); }
-  .writing-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 16px; }
-  .writing-meta .home-label { margin: 0; }
-  .writing-meta time { font-size: .875rem; color: var(--text-muted); }
-  .writing-item h2 a { color: var(--text); }
-  .writing-item > p { color: var(--text-muted); max-width: 48ch; }
-  .writing-item .text-link { min-height: 44px; }
-  .all-writing { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; color: var(--text-muted); }
+  .writing-controls button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+  .position { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .stories { display: grid; margin-top: 22px; }
+  .lead-story { grid-area: 1/1; min-width: 0; display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 48px; align-content: start; }
+  .lead-story[inert] { visibility: hidden; }
+  .lead-story .home-label { grid-column: 1/-1; }
+  .lead-story h2 { grid-row: 2/4; text-wrap: balance; margin: 0; }
+  .lead-story .text-link { min-height: 44px; justify-self: start; }
+  .current-work-preview { padding: 32px; background: var(--ink); color: #f3f8f5; border-radius: 12px; }
+  .current-work-preview .home-label { color: #a7cfb6; }
+  .lead-story h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -.03em; }
+  .lead-story h2 a, .current-work-preview h2 a { color: inherit; }
+  .lead-story > p:not(.home-label) { color: #384e42; margin: 0 0 8px; }
+  .current-work-copy .text-link { color: #b5edca; min-height: 44px; }
+  .current-work-copy a:focus-visible { outline-color: #b5edca; }
+  .lead-story h2 a:hover, .current-work-preview h2 a:hover { text-decoration: underline; text-underline-offset: .2em; }
   .current-work-preview { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); align-items: center; gap: 48px; scroll-margin-top: 100px; }
   .current-work-copy > p:not(.home-label) { color: #c6d7cc; max-width: 60ch; }
   .current-work-copy .text-link { min-height: 44px; }
   .search-result { padding: 24px; color: var(--text); background: var(--accent-soft); border-radius: 8px; }
   .result-state { color: var(--accent-strong); font-size: .875rem; font-weight: 600; margin-bottom: 20px; }
-  .search-result .text-link { margin-top: 16px; color: #75A989; }
+  .search-result .text-link { margin-top: 16px; color: var(--accent-strong); }
   .result-note { font-size: .875rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
   .home-contact { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; padding: 48px 0; }
   .home-contact h2 { font-size: 1.75rem; margin-bottom: 12px; }
   .home-contact p { max-width: 57ch; color: var(--text-muted); margin: 0; }
   .home-contact .button-row { flex-shrink: 0; margin: 0; }
   @media (max-width: 900px) {
-    .work-and-writing { gap: 28px; }
-    .featured-work, .current-work-preview { padding: 24px; }
+    .lead-story { column-gap: 24px; }
+    .current-work-preview { padding: 24px; }
     .current-work-preview { gap: 32px; }
     .home-contact { flex-wrap: wrap; }
   }
   @media (max-width: 768px) {
-    .home-intro { padding: 16px 0 48px; }
+    .home-intro { padding: 8px 0 28px; }
     .intro-identity span { display: block; margin: 2px 0 0; }
     .intro-actions { gap: 8px 24px; }
-    .work-and-writing { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-bottom: 32px; }
-    .writing-preview { padding: 0; }
+    .lead-story { display: block; }
+    .lead-story h2 { margin-bottom: 12px; }
     .current-work-preview { grid-template-columns: minmax(0, 1fr); gap: 24px; scroll-margin-top: 24px; }
     .search-result { max-width: 440px; }
     .home-contact { padding: 32px 0; }
   }
   @media (max-width: 360px) {
-    .featured-work, .current-work-preview { padding: 20px; }
+    .writing-header, .writing-controls:not([hidden]) { gap: 6px; }
+    .writing-header .text-link { font-size: .875rem; }
+    .current-work-preview { padding: 20px; }
     .search-result { padding: 20px; }
-    .recovery-result { gap: 14px; }
-    .recovery-result strong { font-size: 2.5rem; }
   }
 </style>

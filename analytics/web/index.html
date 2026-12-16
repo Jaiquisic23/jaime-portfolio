@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analítica · Jaime Quintero Sicre</title><link rel="stylesheet" href="/panel.css"><script defer src="/panel.js"></script></head>
+<body><header><div class="wrap bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#116044"/><path stroke="#deffab" stroke-width="3" d="M9 23v-7m7 7V8m7 15V12"/></svg>Jaime Quintero Sicre</div><span class="env" id="env">Panel privado</span>
+<a id="website" href="https://jaimequinterosicre.com/" target="_blank" rel="noreferrer">Ver portfolio ↗</a></div></header>
+<main class="wrap">
+<div class="bar heading"><div><h1>Analítica del portfolio</h1><p id="status" role="status">Consultando actividad…</p></div>
+<div class="filters"><select id="range" aria-label="Periodo"><option value="1">Hoy</option><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select>
+<select id="source" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
+<select id="campaign" aria-label="Campaña"><option value="">Todas las campañas</option></select>
+<button id="reload">Actualizar</button></div></div>
+<nav><button class="on">Resumen</button><button>Artículos</button><button>Recorridos</button><button>Contacto</button></nav>
+<section id="cards" class="cards"></section>
+<div id="content"></div>
+<details><summary>Cómo se calculan estas métricas</summary>
+<p>Un visitante único es un navegador que ha aceptado la medición. Si cambia de dispositivo, borra sus datos o renueva el permiso tras 90 días, puede volver a contar. Una sesión nueva empieza tras 30 minutos de inactividad registrada. La fuente y la campaña corresponden al inicio de cada sesión.</p>
+<p>La conversión mide el porcentaje de sesiones con al menos un clic en correo, CV o LinkedIn, o una copia del correo. No confirma el envío de un mensaje. Cada tramo de lectura indica hasta dónde llegó la pantalla. El tiempo visible se registra al alcanzar 30, 60, 120 y 300 segundos. Las fechas se muestran en la zona horaria de Roma.</p></details>
+</main></body></html>
