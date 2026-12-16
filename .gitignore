@@ -1,4 +1,7 @@
 node_modules
+analytics/.local/
+analytics/.wrangler/
+analytics/.dev.vars
 dist
 .astro/
 .pnpm-store/
