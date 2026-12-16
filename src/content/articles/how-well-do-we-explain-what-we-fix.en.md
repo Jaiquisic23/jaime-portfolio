@@ -3,6 +3,10 @@ title: "How Well Do We Explain What We Fix?"
 summary: "Two engineers can implement the same fix and leave a customer with very different impressions. I revisit a message I sent to operations and what I’d change today."
 date: '2026-12-16'
 slug: how-well-do-we-explain-what-we-fix
+relatedWork:
+  title: "Explaining production data during three product launches"
+  href: "/en/experience/#launch-title"
+  summary: "By the third launch, I was leading the daily briefings for managers and Operations, explaining what we could see in the data."
 ---
 
 “We’ve found the cause” would be good news to me. If I’d spent the morning trying to understand why an application was stuck, I’d probably be quite pleased to write those words. Now imagine getting that update just before you ring a customer back. Can you finish their application? Should you ask them to try again? You could read my message twice and still have no idea what to tell them.
