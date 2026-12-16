@@ -6,6 +6,7 @@ interface Props {
   lang: string;
   description?: string;
   articleDate?: string;
+  imagePath?: string;
   active?: 'home' | 'about' | 'experience' | 'articles' | 'contact';
 }
 
@@ -14,6 +15,7 @@ const {
   lang,
   active = 'home',
   articleDate,
+  imagePath,
   description = 'Jaime Quintero Sicre, Enterprise Solutions Engineer at NTT DATA. Work on enterprise software and personal writing about systems and what he is learning.',
 } = Astro.props;
 
@@ -25,15 +27,33 @@ const pageTitle =
   title === 'Home'
     ? 'Jaime Quintero Sicre | Enterprise Solutions Engineer'
     : title + ' | Jaime Quintero Sicre';
+const imageURL = imagePath && Astro.site ? new URL(imagePath, Astro.site) : undefined;
 const canonicalURL = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site)
+  ? new URL(title === "Home" ? "/" : Astro.url.pathname.replace(/\/?$/, "/"), Astro.site)
   : undefined;
+const author = {
+  '@type': 'Person', name: 'Jaime Quintero Sicre',
+  url: new URL('/en/about/', Astro.site).href,
+  jobTitle: 'Enterprise Solutions Engineer',
+  sameAs: ['https://www.linkedin.com/in/jaime-quintero-sicre/'],
+};
+const schema = articleDate ? {
+  '@type': 'Article', headline: title, description, author,
+  datePublished: articleDate, image: imageURL?.href, mainEntityOfPage: canonicalURL?.href,
+} : (active === 'about' || active === 'home') ? author : null;
 ---
 
 <html lang={currentLang}>
   <head>
     <meta charset="utf-8" />
     <title>{pageTitle}</title>
+    {active === 'home' && (
+      <meta name="google-site-verification" content="X3Pjh1ddgm8zy8Lbk9KTTOwZwyCFJIiZTSYdVciqta4" />
+    )}
+    {import.meta.env.PUBLIC_METRICS_URL && (
+      <meta name="portfolio-metrics" content={import.meta.env.PUBLIC_METRICS_URL} />
+    )}
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replace(/</g, '\\u003c')} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#102018" />
@@ -44,7 +64,14 @@ const canonicalURL = Astro.site
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
-    <meta name="twitter:card" content="summary" />
+    {imageURL && <>
+      <meta property="og:image" content={imageURL.href} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={pageTitle} />
+      <meta name="twitter:image" content={imageURL.href} />
+    </>}
+    <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
     <!-- Google Fonts: Space Grotesk & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,7 +90,7 @@ const canonicalURL = Astro.site
             <a href={`/${currentLang}/`} class={`nav-link ${active === 'home' ? 'active' : ''}`} aria-current={active === 'home' ? 'page' : undefined}>Home</a>
             <a href={`/${currentLang}/articles`} class={`nav-link ${active === 'articles' ? 'active' : ''}`} aria-current={active === 'articles' ? 'page' : undefined}>Articles</a>
             <a href={`/${currentLang}/experience`} class={`nav-link ${active === 'experience' ? 'active' : ''}`} aria-current={active === 'experience' ? 'page' : undefined}>My work</a>
-            <a href={`/${currentLang}/contact`} class={`nav-link ${active === 'contact' ? 'active' : ''}`} aria-current={active === 'contact' ? 'page' : undefined}>Contact</a>
+            <a href={`/${currentLang}/contact`} class={`nav-link contact-link ${active === 'contact' ? 'active' : ''}`} aria-current={active === 'contact' ? 'page' : undefined}>Contact</a>
 
           </nav>
         </div>
@@ -93,5 +120,6 @@ const canonicalURL = Astro.site
       </footer>
     </div>
 
+    <script src="../scripts/analytics.js"></script>
   </body>
 </html>
