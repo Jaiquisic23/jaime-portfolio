@@ -879,7 +879,16 @@ textarea {
 a:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; border-radius: 2px; }
 .page-main:focus { outline: none; }
 .nav-link { display: inline-flex; align-items: center; min-height: 44px; }
+.nav-links .contact-link { padding: 0 16px; border-radius: 8px; background: var(--accent); color: white; font-weight: 600; }
+.nav-links .contact-link:hover, .nav-links .contact-link:focus-visible, .nav-links .contact-link.active { background: var(--accent-strong); text-decoration: none; }
+@media (max-width: 400px) {
+  .nav-inner .nav-links { gap: 4px 8px; font-size: .83rem; justify-content: space-between; }
+  .nav-links .contact-link { padding-inline: 8px; }
+}
 .nav-left { flex-shrink: 0; }
+.metric-settings { font: inherit; background: none; color: inherit; border: 0; cursor: pointer; text-decoration: underline; padding: 8px 0; }
+.metric-notice { position: fixed; z-index: 99; bottom: 1rem; left: 1rem; width: min(440px, calc(100vw - 2rem)); max-height: 85vh; overflow: auto; background: white; color: var(--text); padding: 20px; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 36px #10201822; }
+.metric-notice p { font-size: .9rem; margin: 8px 0 16px; }
 .nav-links { flex-wrap: wrap; }
 .footer-links { flex-wrap: wrap; align-items: center; }
 .footer-links a { overflow-wrap: anywhere; padding: 8px 0; }
