@@ -8,6 +8,6 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "portfolio-metricas"
-database_id = "REEMPLAZAR_CON_ID_D1"
+database_id = "cb3c2350-0220-441b-92f3-cb92bfb73e7a"
 [triggers]
 crons = ["20 3 * * *"]
