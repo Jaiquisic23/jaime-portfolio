@@ -15,19 +15,48 @@ const lang = supportedLangs.includes(langParam as any) ? langParam : defaultLang
 <BaseLayout title="Contact" lang={lang} active="contact" description="Get in touch with Jaime Quintero Sicre to discuss his writing, engineering work or a possible role.">
   <section class="section contact-page">
     <h1>Contact me</h1>
-    <p>If you’d like to discuss something I’ve written, or talk about working together, you can reach me here.</p>
+    <p>Want to talk about a project, a role or something I've written? Send me an email or message me on LinkedIn.</p>
     <div class="contact-options">
-      <a class="contact-email" href="mailto:jaimequinterosicre@gmail.com">jaimequinterosicre@gmail.com</a>
+      <div class="email-row">
+        <a class="contact-email" href="mailto:jaimequinterosicre@gmail.com">jaimequinterosicre@gmail.com</a>
+        <button type="button" class="btn btn-secondary" id="copy-email" hidden>Copy email</button>
+        <span role="status" id="copy-status"></span>
+      </div>
       <a class="text-link" href="https://www.linkedin.com/in/jaime-quintero-sicre/" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
     <div class="contact-note">
       <h2>About a role</h2>
-      <p>Tell me a little about the team and the work involved. I can share my CV on request.</p>
+      <p>I'd love to hear what your team is working on and where you think I could contribute.</p>
+      <a class="text-link" href={`mailto:jaimequinterosicre@gmail.com?subject=CV%20request&body=${encodeURIComponent("Hi Jaime,\r\n\r\nI came across your portfolio and would like to learn more about your experience. Could you share your latest CV with me?")}`}>Request my latest CV by email</a>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy-email');
+  const status = document.querySelector<HTMLElement>('#copy-status');
+  const address = document.querySelector('.contact-email')?.textContent?.trim();
+  if (copy && status && address && navigator.clipboard) {
+    copy.hidden = false;
+    let timer: number;
+    copy.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(address);
+        status.textContent = 'Copied!';
+        window.dispatchEvent(new Event('email-copied'));
+      } catch {
+        status.textContent = 'Select the email address to copy it manually.';
+      }
+      timer = window.setTimeout(() => { status.textContent = ''; }, 3500);
+    });
+  }
+</script>
+
 <style>
+  .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 100%; }
+  #copy-email[hidden] { display: none; }
+  #copy-status { color: var(--accent-strong); }
   .contact-page { max-width: 720px; padding: 24px 0; }
   .contact-page h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); letter-spacing: -.04em; }
   .contact-page > p { max-width: 60ch; color: var(--text-muted); }
