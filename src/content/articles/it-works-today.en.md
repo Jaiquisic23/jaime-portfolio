@@ -6,8 +6,8 @@ date: '2026-09-12'
 slug: it-works-today-six-months-from-now
 relatedWork:
   title: "Recovering contracts after a batch failure"
-  href: "/en/experience#batch-recovery"
-  summary: "A Java defect left over 3,000 contracts incorrectly suspended. I fixed the process and added a filtered recovery that we later reused."
+  href: "/en/experience/#batch-recovery"
+  summary: "A batch failure left over 3,000 contracts suspended. I fixed the process and ran the data correction myself. We recovered 87% of the payments at risk."
 ---
 
 When fixing a problem in production, it is easy to focus solely on stopping the failure. You find the cause, make the change, and verify that it works—but what happens to that solution in six months, a year, or three years? What happens when others modify the system and combinations arise that we aren't currently accounting for?

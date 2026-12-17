@@ -4,9 +4,9 @@ summary: "A reflection on sensemaking in production: questioning assumptions abo
 date: '2026-10-15'
 slug: sensemaking-in-production
 relatedWork:
-  title: "Investigating recurring incidents"
+  title: "Cutting the production incident backlog by 48%"
   href: "/en/experience/#recurring-title"
-  summary: "The L2 lead and I identified five recurring causes of incidents. I worked on changes to the affected processes and followed them into production."
+  summary: "The L2 lead and I traced recurring incidents to five underlying causes. I prioritised fixes for those causes and oversaw their rollout to production."
 ---
 
 Much of my work investigating production incidents involves reconstructing what happened. I might start with a ticket describing symptoms reported by users, then compare that account with database records, logs and code. Alongside that technical work, conversations with people who understand the functional and business context can help complete the picture.
