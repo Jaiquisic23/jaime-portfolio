@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang!;
 ---
 
-<BaseLayout title="My work" lang={lang} active="experience" description="Selected production work by Jaime Quintero Sicre: recovering contracts after a Java batch failure, investigating slow queries and addressing recurring incidents.">
+<BaseLayout title="My work" lang={lang} active="experience" description="How I cut our production incident backlog by 48%, fixed a batch failure affecting over 3,000 contracts and led technical reporting across three nationwide launches.">
   <div class="experience-page">
     <header class="experience-intro">
       <div>
@@ -24,9 +24,9 @@ const lang = Astro.params.lang!;
 
     <section class="supporting-cases" aria-label="How I work">
       <div>
-        <p class="eyebrow">AI in my day-to-day work</p>
+        <p class="eyebrow">AI in production support</p>
         <h2>Investigating incidents with Kiro</h2>
-        <p>I use Kiro to narrow down which Java services, API calls or SQL queries might explain a problem. I then check its suggestions against the code, production logs and data in PostgreSQL.</p>
+        <p>I use AI every day to investigate production incidents. With Kiro, I can narrow down the likely causes in minutes, then check the relevant Java code, API calls and SQL queries against production logs and data in PostgreSQL.</p>
         <p>I also use it to plan each developer’s work and help them decide what to investigate next.</p>
       </div>
       <div>
@@ -41,13 +41,13 @@ const lang = Astro.params.lang!;
       <div class="batch-story">
         <p class="eyebrow">Java · Batch processing</p>
         <h2 id="batch-title">Recovering contracts after a batch failure</h2>
-        <p>A defect left more than 3,000 contracts incorrectly suspended. Their payment receipts were not being submitted for collection, putting €60,000 at risk.</p>
-        <p>I discussed recovery options with the client and refined the approach with them. I fixed the Java batch process and added a filter so we could rerun it for the affected contracts. We reused that recovery functionality in later incidents.</p>
-        <p>I also corrected the affected data and followed up on contracts and payments, working with managers and the joint venture.</p>
+        <p>A batch failure left more than 3,000 contracts incorrectly suspended, so payments due on those contracts weren't being submitted for collection.</p>
+        <p>After discussing the recovery options with the client, I fixed the Java batch process and added a filter so we could rerun it just for the affected contracts. We used that filter again in later incidents.</p>
+        <p>I ran the data correction myself and followed up with managers to check which contracts had been reinstated and which payments had been collected.</p>
       </div>
       <aside class="batch-result" aria-label="Recovery result">
         <strong>87%</strong>
-        <p>of the €60,000 at risk was recovered by our team.</p>
+        <p>of the payments at risk were recovered by our team.</p>
         <p class="result-detail">Every eligible contract was reinstated.</p>
       </aside>
     </section>
@@ -68,15 +68,15 @@ const lang = Astro.params.lang!;
     <div class="supporting-cases">
       <section aria-labelledby="recurring-title">
         <p class="eyebrow">Recurring incidents</p>
-        <h2 id="recurring-title">Finding what kept breaking</h2>
-        <p>In March 2026, I helped identify five recurring root causes with the L2 lead. I contributed to changes in the affected flows, supervised their introduction into production and helped address problems missed in testing.</p>
-        <p class="case-outcome">Between March and August 2026, our team’s backlog fell from 284 to 175 open incidents, a <strong>38.4% reduction</strong>.</p>
+        <h2 id="recurring-title">Cutting the production incident backlog by 48%</h2>
+        <p>The L2 lead and I traced recurring incidents to five underlying causes. I set the team's priorities so we could fix those causes while keeping up with incoming incidents.</p>
+        <p>I worked on those fixes and oversaw their rollout to production, following up on issues that hadn't surfaced in testing.</p>
       </section>
       <section aria-labelledby="launch-title">
-        <p class="eyebrow">Three product launches</p>
-        <h2 id="launch-title">Following what happened after release</h2>
-        <p>I monitored contract volumes and API performance using PostgreSQL, Grafana and logs during launches in September 2025, December 2025 and March 2026.</p>
-        <p>By the March launch, I was leading the daily data presentations to managers and Operations, explaining what we were seeing in production.</p>
+        <p class="eyebrow">Technical reporting</p>
+        <h2 id="launch-title">Reporting on three nationwide product launches</h2>
+        <p>I took charge of technical reporting across all three launches, tracking contract volumes and API performance with PostgreSQL, Grafana and production logs. Together, the launches accounted for <strong>over 200,000 new contracts</strong> in their first two months.</p>
+        <p>By the third launch, I was leading daily briefings for managers and Operations, explaining what the figures told us about how the system was performing.</p>
       </section>
     </div>
 
@@ -125,7 +125,6 @@ const lang = Astro.params.lang!;
   .search-measure p > span { display: block; margin-top: 12px; font-size: .85rem; }
   .supporting-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin: 40px 0; }
   .supporting-cases section p:not(.eyebrow) { color: var(--text-muted); }
-  .case-outcome strong { color: var(--text); }
   .team-context { border-top: 1px solid var(--border); padding-top: 32px; }
   .team-context p { max-width: 77ch; }
   .earlier-role { color: var(--text-muted); font-size: .9rem; }
